@@ -4,7 +4,7 @@ import {test, expect} from '@playwright/test'
 
 test.describe("Garage", ()=>{
 
-    test.only('guest should be able to add a car', async({page})=>{
+    test('guest should be able to add a car', async({page})=>{
         await page.goto("/")
 
         const loginBtn = page.getByText("Guest log in")
@@ -23,10 +23,7 @@ test.describe("Garage", ()=>{
             await expect(myProfileBtn).toBeVisible()
         })
         
-
-
         await test.step("Add car", async ()=>{
-            // await page.pause()
             const addCarModal = page.locator('app-add-car-modal')
             const brandSelect = addCarModal.locator('#addCarBrand')
             const modelSelect = addCarModal.locator('#addCarModel')
